@@ -1,0 +1,15 @@
+services:
+  book-service:
+    build: ./book-service
+    ports:
+      - "8081:8081"
+
+  loan-service:
+    build: ./loan-service
+    ports:
+      - "8082:8082"
+    environment:
+      # Inside the Compose network each service is reachable by its service name.
+      BOOK_SERVICE_URL: http://book-service:8081
+    depends_on:
+      - book-service
